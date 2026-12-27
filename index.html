@@ -6,7 +6,7 @@
   <title>TechReps - Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -83,17 +83,18 @@
     </section>
 
     <!-- Guide Directory Grid -->
-    <section aria-label="Hardware Guides Directory">
+    <section aria-labelledby="guides-heading">
+      <h2 class="sr-only" id="guides-heading">Hardware Guides</h2>
       <div class="guide-directory-grid">
         <a href="airpods.html" class="guide-dir-card lg-surface lg-interactive">
           <div class="guide-dir-top">
             <span class="guide-dir-icon" aria-hidden="true">
               <img src="images/icon-airpods-max.png" alt="">
             </span>
-            <span class="guide-dir-count">61 configs</span>
+            <span class="guide-dir-count">61 models</span>
           </div>
           <h3>AirPods Guide</h3>
-          <p>Chipset registry, TB sub-versions, ANC specs, and genuine vs. clone checks across AirPods, Pro, and Max.</p>
+          <p>Chipset registry, TB sub-versions, ANC specs, and clone checks across AirPods, Pro, and Max.</p>
           <span class="guide-dir-arrow">Open guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
 
@@ -140,26 +141,32 @@
       <h2 class="section-heading-centered" id="special-heading">What makes TechReps special?</h2>
       <div class="cards-display-grid">
         <div class="display-card lg-amber lg-interactive">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3>Team of Repthusiasts</h3>
           </div>
-          <h3>Team of Repthusiasts</h3>
           <p>We have a great team of dedicated repthusiasts who can answer almost any question you may have!</p>
         </div>
 
         <div class="display-card lg-cream lg-interactive">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>100% Free &amp; Independent</h3>
           </div>
-          <h3>100% Free &amp; Independent</h3>
           <p>No sponsored rankings, ad banners, or paid kickbacks. Just honest hardware testing by community members.</p>
         </div>
 
         <div class="display-card lg-charcoal lg-interactive">
-          <div class="card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <h3>Always Up To Date</h3>
           </div>
-          <h3>Always Up To Date</h3>
           <p>All our information is kept up to date by our large team of volunteer experts!</p>
         </div>
       </div>

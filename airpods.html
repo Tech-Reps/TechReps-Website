@@ -6,7 +6,7 @@
   <title>TechReps - AirPods Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -77,7 +77,7 @@
           <ul class="notice-list">
             <li>Due to the popularity of TigerBuilder (TB) units, there are many bad actors using the name TB to promote their Bluetrum/JL chipset units even though they are not officially licensed or made by TB (example: AirPods 4 / Pro 2 / Pro 3 1568F). Please be advised to check using the official <a href="http://apkdown.198509.xyz/index_zh.html" target="_blank" rel="noopener noreferrer" class="content-link">Flycc app <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><span class="ext-http-hint" title="External plain HTTP link — do not enter personal credentials">HTTP</span> on iOS and Android to verify before purchase.</li>
             <li>TB has sub-versions like Greenbuds, Xugong Two, and GBuds — if you're planning to upgrade/downgrade/modify your firmware, continue with caution!</li>
-            <li>Installing custom modified firmware carries its own risks to the earbuds. It is advised not to do it, as it can void your factory warranty and in dire cases brick your earbuds.</li>
+            <li>Installing custom modified firmware carries risks — it is advised not to do it, as it can void your factory warranty and in dire cases brick your earbuds.</li>
           </ul>
         </div>
         <div class="notice-block">
@@ -193,19 +193,33 @@
         <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input">✕</button>
       </div>
 
-      <div class="filter-controls-row">
-        <div class="filter-chips-group" role="group" aria-label="Filter by Silicon Provider">
-          <span class="filter-group-label">Chipset:</span>
-          <button type="button" class="filter-chip active" data-chip="all">All</button>
-          <button type="button" class="filter-chip" data-chip="airoha">Airoha</button>
-          <button type="button" class="filter-chip" data-chip="huilian">Huilian</button>
-          <button type="button" class="filter-chip" data-chip="bes">BES</button>
-          <button type="button" class="filter-chip" data-chip="bluetrum">Bluetrum</button>
-          <button type="button" class="filter-chip" data-chip="jl">JL</button>
-          <button type="button" class="filter-chip" data-chip="realtek">Realtek</button>
+      <div class="filter-rows-stack">
+        <div class="filter-controls-row">
+          <div class="filter-chips-group" role="group" aria-label="Filter by Silicon Provider">
+            <span class="filter-group-label">Chipset:</span>
+            <button type="button" class="filter-chip active" data-chip="all">All</button>
+            <button type="button" class="filter-chip" data-chip="airoha">Airoha</button>
+            <button type="button" class="filter-chip" data-chip="huilian">Huilian</button>
+            <button type="button" class="filter-chip" data-chip="bes">BES</button>
+            <button type="button" class="filter-chip" data-chip="bluetrum">Bluetrum</button>
+            <button type="button" class="filter-chip" data-chip="jl">JL</button>
+            <button type="button" class="filter-chip" data-chip="realtek">Realtek</button>
+          </div>
+          <div class="filter-stats-text" id="filter-stats" aria-live="polite">
+            Showing <span id="visible-count">61</span> models
+          </div>
         </div>
-        <div class="filter-stats-text" id="filter-stats" aria-live="polite">
-          Showing <span id="visible-count">61</span> configurations
+
+        <div class="filter-controls-row">
+          <div class="filter-chips-group" role="group" aria-label="Filter by Manufacturer">
+            <span class="filter-group-label">Manufacturer:</span>
+            <button type="button" class="filter-chip active" data-manufacturer="all">All</button>
+            <button type="button" class="filter-chip" data-manufacturer="tb">TB</button>
+            <button type="button" class="filter-chip" data-manufacturer="hr">HR</button>
+            <button type="button" class="filter-chip" data-manufacturer="huilian">Huilian</button>
+            <button type="button" class="filter-chip" data-manufacturer="bes">BES</button>
+            <button type="button" class="filter-chip" data-manufacturer="kingkong">KingKong</button>
+          </div>
         </div>
       </div>
     </div>
@@ -728,11 +742,12 @@
       });
     });
 
-    // Interactive Search & Chipset Filter Controller
+    // Interactive Search, Chipset & Manufacturer Filter Controller
     (function initCatalogFilter() {
       const searchInput = document.getElementById('catalog-search');
       const clearBtn = document.getElementById('search-clear-btn');
-      const filterChips = document.querySelectorAll('.filter-chip');
+      const chipButtons = document.querySelectorAll('.filter-chip[data-chip]');
+      const mfrButtons = document.querySelectorAll('.filter-chip[data-manufacturer]');
       const visibleCountEl = document.getElementById('visible-count');
       const noResultsCard = document.getElementById('no-results-card');
       const resetBtn = document.getElementById('reset-filter-btn');
@@ -741,6 +756,7 @@
       if (!searchInput || !catalogContainer) return;
 
       let currentChip = 'all';
+      let currentManufacturer = 'all';
       let currentQuery = '';
 
       function matchesChip(chipCellText, targetChip) {
@@ -755,9 +771,19 @@
         return true;
       }
 
+      function matchesManufacturer(verText, chipText, targetMfr) {
+        if (targetMfr === 'all') return true;
+        if (targetMfr === 'tb') return /\btb\b/.test(verText);
+        if (targetMfr === 'hr') return /\bhr\+?/.test(verText);
+        if (targetMfr === 'huilian') return verText.includes('huilian') || chipText.includes('huilian');
+        if (targetMfr === 'bes') return /\bbes\b/.test(verText) || chipText.includes('bes');
+        if (targetMfr === 'kingkong') return verText.includes('kingkong');
+        return true;
+      }
+
       function applyFilter() {
         let totalMatches = 0;
-        const isFiltering = currentQuery !== '' || currentChip !== 'all';
+        const isFiltering = currentQuery !== '' || currentChip !== 'all' || currentManufacturer !== 'all';
 
         const sections = catalogContainer.querySelectorAll('.section');
         sections.forEach(section => {
@@ -780,9 +806,10 @@
               const combinedText = verText + ' ' + chipText + ' ' + descText;
 
               const chipMatch = matchesChip(chipText, currentChip);
+              const mfrMatch = matchesManufacturer(verText, chipText, currentManufacturer);
               const queryMatch = currentQuery === '' || combinedText.includes(currentQuery);
 
-              if (chipMatch && queryMatch) {
+              if (chipMatch && mfrMatch && queryMatch) {
                 row.style.display = '';
                 subMatches++;
                 sectionMatches++;
@@ -862,11 +889,20 @@
         applyFilter();
       });
 
-      filterChips.forEach(chip => {
+      chipButtons.forEach(chip => {
         chip.addEventListener('click', () => {
-          filterChips.forEach(c => c.classList.remove('active'));
+          chipButtons.forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           currentChip = chip.getAttribute('data-chip');
+          applyFilter();
+        });
+      });
+
+      mfrButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mfrButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentManufacturer = btn.getAttribute('data-manufacturer');
           applyFilter();
         });
       });
@@ -875,10 +911,15 @@
         searchInput.value = '';
         currentQuery = '';
         clearBtn.style.display = 'none';
-        filterChips.forEach(c => c.classList.remove('active'));
+        chipButtons.forEach(c => c.classList.remove('active'));
         const allChip = document.querySelector('.filter-chip[data-chip="all"]');
         if (allChip) allChip.classList.add('active');
         currentChip = 'all';
+
+        mfrButtons.forEach(b => b.classList.remove('active'));
+        const allMfr = document.querySelector('.filter-chip[data-manufacturer="all"]');
+        if (allMfr) allMfr.classList.add('active');
+        currentManufacturer = 'all';
 
         // Reset all sections to closed state for a clean default view
         document.querySelectorAll('.heading, .subheading').forEach(el => {
