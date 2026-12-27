@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechReps - Misc Guide</title>
+  <title>TechReps - Speakers, Accessories &amp; Chargers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -15,10 +18,20 @@
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      try {
+        if (sessionStorage.getItem('techreps-tab-fade') === '1') {
+          document.documentElement.classList.add('tr-tab-entering');
+        }
+      } catch(e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="tr-ambient-layer" aria-hidden="true">
+    <div class="tr-ambient-orb tr-ambient-orb-1"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-2"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-3"></div>
+  </div>
 
   <header>
     <div class="header-container">
@@ -26,21 +39,22 @@
         <img src="logo.png" alt="TechReps Logo" class="logo-img">
         <span>TechReps</span>
       </a>
-      
-      <nav id="nav-bar">
+
+      <nav id="nav-bar" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="airpods.html" class="nav-link">AirPods Guide</a>
-        <a href="smartwatches.html" class="nav-link">Smartwatches & Speakers</a>
-        <a href="AI-glasses.html" class="nav-link">AI Glasses</a>
-        <a href="misc.html" class="nav-link active">Misc Guide</a>
+        <a href="airpods.html" class="nav-link"><span class="nav-label-short">AirPods</span><span class="nav-label-full">AirPods Guide</span></a>
+        <a href="smartwatches.html" class="nav-link"><span class="nav-label-short">Smartwatches</span><span class="nav-label-full">Smartwatches Guide</span></a>
+        <a href="AI-glasses.html" class="nav-link"><span class="nav-label-short">AI Glasses</span><span class="nav-label-full">AI Smart Glasses</span></a>
+        <a href="misc.html" class="nav-link active"><span class="nav-label-short">Misc Guide</span><span class="nav-label-full">Speakers, Accessories &amp; Chargers</span></a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-          <span id="theme-icon">🌙</span><span id="theme-text">Dark Mode</span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="theme-text">Auto</span>
         </button>
 
-        <button class="burger-menu" id="mobile-burger" aria-label="Toggle Menu">
+        <button type="button" class="burger-menu" id="mobile-burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-bar">
           <span></span>
           <span></span>
           <span></span>
@@ -51,18 +65,119 @@
 
   <main>
     <div class="guide-intro">
-      <h2>Accessories, Cables & Chargers</h2>
-      <p>Quick teardowns and safety warnings for fake MagSafe batteries, chargers, and accessories.</p>
+      <h1>Speakers, Accessories &amp; Chargers</h1>
+      <p>Quick teardowns, acoustic limitations, and electrical safety warnings for clone portable speakers, MagSafe battery packs, and USB-C charging bricks.</p>
     </div>
 
-    <div class="edu-section">
-      <h3>MagSafe Battery Packs & Charging Bricks</h3>
-      <ul class="edu-list">
-        <li><strong>What works:</strong> Basic 5W wireless charging and the iOS popup animation.</li>
-        <li><strong>What's missing:</strong> Overheat safety cutoffs, true 15W fast charging, and legitimate safety certifications. Most fake battery packs run hot and degrade quickly.</li>
-      </ul>
-    </div>
+    <!-- Electrical Safety Advisory Notice -->
+    <aside class="notice-box lg-cream" aria-label="Safety Advisory">
+      <div class="notice-content">
+        <span class="tr-badge-note">SAFETY NOTE</span> Unlike earbuds or cases, counterfeit wall chargers and lithium battery packs connect directly to mains power or sit against your phone for hours. Skip replica chargers and battery packs for daily use — real UL/CE-certified alternatives cost nearly the same without thermal or fire risks.
+      </div>
+    </aside>
+
+    <!-- Quick-Jump Capsule Navigation Bar -->
+    <nav class="jump-nav" aria-label="Quick Page Navigation">
+      <span class="jump-label">Jump to:</span>
+      <a href="#safety-checklist" class="jump-link">Genuine vs. Lacking</a>
+      <a href="#submit-sample" class="jump-link">Submit a Sample</a>
+    </nav>
+
+    <!-- Unified GENUINE vs. LACKING Safety & Hardware Comparison -->
+    <section class="checklist-card lg-surface-strong" id="safety-checklist" aria-labelledby="misc-checklist-title">
+      <div class="checklist-card-header">
+        <h2 id="misc-checklist-title">Genuine vs. Replica: Safety &amp; Hardware Checks</h2>
+        <p>Side-by-side breakdown covering portable speakers, MagSafe battery packs, and USB-C charging bricks.</p>
+      </div>
+
+      <div class="checklist-table">
+        <!-- Row 1: Portable Speakers -->
+        <div class="checklist-row">
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-genuine">GENUINE</span> Portable Speakers: IPX7 Seals &amp; Acoustic Engineering
+            </div>
+            <div class="checklist-col-desc">True IPX7 submersion-rated rubber gaskets, high-excursion long-throw passive bass radiators, tuned digital signal processing (DSP), and official companion app OTA firmware updates.</div>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-missing">LACKING</span> Clone Speakers: Missing Gaskets &amp; Weak Bass
+            </div>
+            <div class="checklist-col-desc">Basic Bluetooth 5.x pairing, 3.5mm auxiliary inputs, and RGB lighting work, but replicas lack true IPX7 waterproof membrane seals, genuine long-throw passive bass radiators, and official companion app OTA updates.</div>
+          </div>
+        </div>
+
+        <!-- Row 2: MagSafe Battery Packs -->
+        <div class="checklist-row">
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-genuine">GENUINE</span> MagSafe Battery Packs: 15W Qi/MagSafe &amp; Thermal Cutoffs
+            </div>
+            <div class="checklist-col-desc">Certified lithium cells with hardware overheat protection, regulated charging up to 15W when plugged in, accurate iOS battery widget integration, and legitimate safety certifications.</div>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-missing">LACKING</span> Fake MagSafe Packs: 5W Slow Charge &amp; Overheating
+            </div>
+            <div class="checklist-col-desc">Only supports basic 5W wireless charging and the spoofed iOS popup animation. Lacks overheat safety cutoffs, true 15W fast charging, and legitimate certifications — most units run hot and degrade quickly.</div>
+          </div>
+        </div>
+
+        <!-- Row 3: USB-C Charging Bricks -->
+        <div class="checklist-row">
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-genuine">GENUINE</span> USB-C Charging Bricks: Certified Isolation &amp; Stable PD Output
+            </div>
+            <div class="checklist-col-desc">Proper primary-to-secondary high-voltage isolation, certified thermal and surge protection, regulated USB-PD negotiation, and verified safety testing (UL / CE / ETL).</div>
+          </div>
+          <div class="checklist-col">
+            <div class="checklist-col-title">
+              <span class="badge-missing">LACKING</span> Counterfeit Bricks: Missing Protections &amp; Electrical Hazard
+            </div>
+            <div class="checklist-col-desc">Unregulated output voltage, missing thermal cutoffs and surge protection, and uncertified internal components. Can damage phone charging ICs, overheat severely, or pose a shock and fire hazard.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Cream Glass Discord Submission Card -->
+    <section class="discord-submit-card lg-cream lg-interactive" id="submit-sample" aria-labelledby="submit-sample-title">
+      <div class="discord-submit-copy">
+        <h3 id="submit-sample-title">Submit a hardware sample on Discord</h3>
+        <p>Picked up a clone speaker, power bank, or charger and want to share teardown photos, PCB markings, or safety test results with the community? Drop your findings in our Discord so we can expand this guide.</p>
+      </div>
+      <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">
+        <span>Submit on Discord</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </section>
   </main>
+
+  <!-- Global Frosted Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner lg-surface-strong">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="TechReps Logo" class="logo-img">
+          <span>TechReps</span>
+        </a>
+        <p class="footer-mission">Independent hardware breakdowns and authenticity checklists built by the community.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Guide Links">
+        <a href="airpods.html" class="footer-link">AirPods Guide</a>
+        <a href="smartwatches.html" class="footer-link">Smartwatches</a>
+        <a href="AI-glasses.html" class="footer-link">AI Glasses</a>
+        <a href="misc.html" class="footer-link">Misc Guide</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">Join Discord</a>
+        <a href="https://www.reddit.com/r/TechRep/" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">Visit Reddit</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="theme-engine.js"></script>
 </body>

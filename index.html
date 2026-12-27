@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechReps - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -15,10 +18,20 @@
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      try {
+        if (sessionStorage.getItem('techreps-tab-fade') === '1') {
+          document.documentElement.classList.add('tr-tab-entering');
+        }
+      } catch(e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="tr-ambient-layer" aria-hidden="true">
+    <div class="tr-ambient-orb tr-ambient-orb-1"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-2"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-3"></div>
+  </div>
 
   <header>
     <div class="header-container">
@@ -26,21 +39,22 @@
         <img src="logo.png" alt="TechReps Logo" class="logo-img">
         <span>TechReps</span>
       </a>
-      
-      <nav id="nav-bar">
+
+      <nav id="nav-bar" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link active">Home</a>
-        <a href="airpods.html" class="nav-link">AirPods Guide</a>
-        <a href="smartwatches.html" class="nav-link">Smartwatches & Speakers</a>
-        <a href="AI-glasses.html" class="nav-link">AI Glasses</a>
-        <a href="misc.html" class="nav-link">Misc Guide</a>
+        <a href="airpods.html" class="nav-link"><span class="nav-label-short">AirPods</span><span class="nav-label-full">AirPods Guide</span></a>
+        <a href="smartwatches.html" class="nav-link"><span class="nav-label-short">Smartwatches</span><span class="nav-label-full">Smartwatches Guide</span></a>
+        <a href="AI-glasses.html" class="nav-link"><span class="nav-label-short">AI Glasses</span><span class="nav-label-full">AI Smart Glasses</span></a>
+        <a href="misc.html" class="nav-link"><span class="nav-label-short">Misc Guide</span><span class="nav-label-full">Speakers, Accessories &amp; Chargers</span></a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-          <span id="theme-icon">🌙</span><span id="theme-text">Dark Mode</span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="theme-text">Auto</span>
         </button>
 
-        <button class="burger-menu" id="mobile-burger" aria-label="Toggle Menu">
+        <button type="button" class="burger-menu" id="mobile-burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-bar">
           <span></span>
           <span></span>
           <span></span>
@@ -50,69 +64,170 @@
   </header>
 
   <main>
-    <h1 class="hero-title">TechReps</h1>
-    <p class="hero-subtitle">
-      Community guides, real chip breakdowns, and side-by-side checks to help you spot fake electronics and avoid scams.
-    </p>
-    
-    <a href="airpods.html" class="discover-btn">Discover our guides</a>
+    <section class="hero-section">
+      <h1 class="hero-title">TechReps</h1>
+      <p class="hero-subtitle">
+        Community guides, real chip breakdowns, and side-by-side checks to help you spot fake electronics and avoid scams.
+      </p>
 
-    <!-- Custom Colored Feature Section from image_e66522.png -->
-    <h2 class="section-heading-centered">What makes TechReps special?</h2>
-    <div class="cards-display-grid">
-      <div class="display-card card-amber">
-        <div class="card-icon">🤝</div>
-        <h3>Team of Repthusiasts</h3>
-        <p>We have a great team of dedicated repthusiasts who can answer almost any question you may have!</p>
+      <div class="hero-actions">
+        <a href="airpods.html" class="btn-liquid-amber">
+          <span>Browse Chipset Guides</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Request a Legit Check</span>
+        </a>
       </div>
-      
-      <div class="display-card card-cream">
-        <div class="card-icon">💸</div>
-        <h3>100% Free & Independent</h3>
-        <p>No sponsored rankings, ad banners, or paid kickbacks. Just honest hardware testing by community members.</p>
+    </section>
+
+    <!-- Guide Directory Grid -->
+    <section aria-labelledby="guides-heading">
+      <h2 class="sr-only" id="guides-heading">Hardware Guides</h2>
+      <div class="guide-directory-grid">
+        <a href="airpods.html" class="guide-dir-card lg-surface lg-interactive">
+          <div class="guide-dir-top">
+            <span class="guide-dir-icon" aria-hidden="true">
+              <img src="images/icon-airpods-max.png" alt="">
+            </span>
+            <span class="guide-dir-count">61 models</span>
+          </div>
+          <h3>AirPods Guide</h3>
+          <p>Chipset registry, TB sub-versions, ANC specs, and clone checks across AirPods, Pro, and Max.</p>
+          <span class="guide-dir-arrow">Open guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+
+        <a href="smartwatches.html" class="guide-dir-card lg-surface lg-interactive">
+          <div class="guide-dir-top">
+            <span class="guide-dir-icon" aria-hidden="true">
+              <img src="images/icon-smartwatch.png" alt="">
+            </span>
+            <span class="guide-dir-count">24 models</span>
+          </div>
+          <h3>Smartwatches</h3>
+          <p>Underlying SiFli, Jieli, Realtek, and UNISOC 4G SoC comparisons across Hello Watch, Microwear, and HK series.</p>
+          <span class="guide-dir-arrow">Open guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+
+        <a href="AI-glasses.html" class="guide-dir-card lg-surface lg-interactive">
+          <div class="guide-dir-top">
+            <span class="guide-dir-icon" aria-hidden="true">
+              <img src="images/icon-ai-glasses.png" alt="" class="adaptive-silhouette">
+            </span>
+            <span class="guide-dir-count">4 models</span>
+          </div>
+          <h3>AI Smart Glasses</h3>
+          <p>Hardware teardowns, packaging tiers, and real camera specs for MT5 Ultra, MT5 Mini, MT6, and M02X Pro Max.</p>
+          <span class="guide-dir-arrow">Open guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+
+        <a href="misc.html" class="guide-dir-card lg-surface lg-interactive">
+          <div class="guide-dir-top">
+            <span class="guide-dir-icon" aria-hidden="true">
+              <img src="images/icon-misc-speaker.png" alt="">
+            </span>
+            <span class="guide-dir-count">Safety checks</span>
+          </div>
+          <h3>Speakers, Accessories &amp; Chargers</h3>
+          <p>Limitations and electrical safety checks for clone portable speakers, MagSafe battery packs, and USB-C bricks.</p>
+          <span class="guide-dir-arrow">Open guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
       </div>
-      
-      <div class="display-card card-dark">
-        <div class="card-icon">⏰</div>
-        <h3>Always Up To Date</h3>
-        <p>All our information is kept up to date by our large team of volunteer experts!</p>
+    </section>
+
+    <!-- Signature TechReps Triad -->
+    <section aria-labelledby="special-heading">
+      <h2 class="section-heading-centered" id="special-heading">What makes TechReps special?</h2>
+      <div class="cards-display-grid">
+        <div class="display-card lg-amber lg-interactive">
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3>Team of Repthusiasts</h3>
+          </div>
+          <p>We have a great team of dedicated repthusiasts who can answer almost any question you may have!</p>
+        </div>
+
+        <div class="display-card lg-cream lg-interactive">
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>100% Free &amp; Independent</h3>
+          </div>
+          <p>No sponsored rankings, ad banners, or paid kickbacks. Just honest hardware testing by community members.</p>
+        </div>
+
+        <div class="display-card lg-charcoal lg-interactive">
+          <div class="display-card-head">
+            <span class="display-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <h3>Always Up To Date</h3>
+          </div>
+          <p>All our information is kept up to date by our large team of volunteer experts!</p>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
-  <!-- New Full-Width Stats Footer Panel from image_e66522.png -->
-  <section class="stats-footer-container">
-    <div class="stats-cta-row">
-      <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" class="join-now-btn">Join Now</a>
-    </div>
-    
-    <div class="stats-grid-wrapper">
-      <div class="stat-node">
-        <span class="stat-number">06</span>
-        <h4 class="stat-label">Mods</h4>
-        <p class="stat-desc">Active moderators keeping community chats and trades scam-free.</p>
+  <!-- Full-Width Obsidian Stats & Community Band -->
+  <section class="stats-footer-container" aria-label="Community Trust Metrics">
+    <div class="stats-band-inner">
+      <div class="stats-cta-row">
+        <h2 class="stats-cta-heading">Verified by the community, protected by moderators.</h2>
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="join-now-btn">
+          <span>Join Discord</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
-      <div class="stat-node">
-        <span class="stat-number">6+</span>
-        <h4 class="stat-label">Trusted Sellers</h4>
-        <p class="stat-desc">Sellers that have been vetted by the community as trustworthy and reliable.</p>
-      </div>
-      <div class="stat-node">
-        <span class="stat-number">27</span>
-        <h4 class="stat-label">Tickets Resolved</h4>
-        <p class="stat-desc">We care about the satisfaction of our members. We have implemented a Ticket Tool in our Discord server to assist with disputes with sellers.</p>
+
+      <div class="stats-grid-wrapper lg-amber">
+        <div class="stat-node">
+          <span class="stat-number">6</span>
+          <h3 class="stat-label">Mods</h3>
+          <p class="stat-desc">Active moderators keeping community chats and trades scam-free.</p>
+        </div>
+        <div class="stat-node">
+          <span class="stat-number">6+</span>
+          <h3 class="stat-label">Trusted Sellers</h3>
+          <p class="stat-desc">Sellers that have been vetted by the community as trustworthy and reliable.</p>
+        </div>
+        <div class="stat-node">
+          <span class="stat-number">27</span>
+          <h3 class="stat-label">Tickets Resolved</h3>
+          <p class="stat-desc">We care about the satisfaction of our members. We have implemented a Ticket Tool in our Discord server to assist with disputes with sellers.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Clean Bottom Redirect Links -->
-  <section class="community-section">
-    <p>Have a question or want your reps checked? Join our community!</p>
-    <div class="community-buttons">
-      <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" class="community-btn">Join Discord</a>
-      <a href="https://www.reddit.com/r/TechRep/" target="_blank" class="community-btn">Visit Reddit</a>
+  <!-- Global Frosted Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner lg-surface-strong">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="TechReps Logo" class="logo-img">
+          <span>TechReps</span>
+        </a>
+        <p class="footer-mission">Independent hardware breakdowns and authenticity checklists built by the community.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Guide Links">
+        <a href="airpods.html" class="footer-link">AirPods Guide</a>
+        <a href="smartwatches.html" class="footer-link">Smartwatches</a>
+        <a href="AI-glasses.html" class="footer-link">AI Glasses</a>
+        <a href="misc.html" class="footer-link">Misc Guide</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">Join Discord</a>
+        <a href="https://www.reddit.com/r/TechRep/" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">Visit Reddit</a>
+      </div>
     </div>
-  </section>
+  </footer>
 
   <script src="theme-engine.js"></script>
 </body>
