@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechReps - Smartwatches & Speakers</title>
+  <title>TechReps - Smartwatches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -15,10 +18,20 @@
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      try {
+        if (sessionStorage.getItem('techreps-tab-fade') === '1') {
+          document.documentElement.classList.add('tr-tab-entering');
+        }
+      } catch(e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="tr-ambient-layer" aria-hidden="true">
+    <div class="tr-ambient-orb tr-ambient-orb-1"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-2"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-3"></div>
+  </div>
 
   <header>
     <div class="header-container">
@@ -26,21 +39,22 @@
         <img src="logo.png" alt="TechReps Logo" class="logo-img">
         <span>TechReps</span>
       </a>
-      
-      <nav id="nav-bar">
+
+      <nav id="nav-bar" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="airpods.html" class="nav-link">AirPods Guide</a>
-        <a href="smartwatches.html" class="nav-link active">Smartwatches & Speakers</a>
-        <a href="AI-glasses.html" class="nav-link">AI Glasses</a>
-        <a href="misc.html" class="nav-link">Misc Guide</a>
+        <a href="airpods.html" class="nav-link"><span class="nav-label-short">AirPods</span><span class="nav-label-full">AirPods Guide</span></a>
+        <a href="smartwatches.html" class="nav-link active"><span class="nav-label-short">Smartwatches</span><span class="nav-label-full">Smartwatches Guide</span></a>
+        <a href="AI-glasses.html" class="nav-link"><span class="nav-label-short">AI Glasses</span><span class="nav-label-full">AI Smart Glasses</span></a>
+        <a href="misc.html" class="nav-link"><span class="nav-label-short">Misc Guide</span><span class="nav-label-full">Speakers, Accessories &amp; Chargers</span></a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-          <span id="theme-icon">🌙</span><span id="theme-text">Dark Mode</span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="theme-text">Auto</span>
         </button>
 
-        <button class="burger-menu" id="mobile-burger" aria-label="Toggle Menu">
+        <button type="button" class="burger-menu" id="mobile-burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-bar">
           <span></span>
           <span></span>
           <span></span>
@@ -50,22 +64,29 @@
   </header>
 
   <main>
-    <!-- Top Verification Advisory Notice -->
-    <aside class="notice-box" aria-label="Authenticity Advisory">
+    <div class="guide-intro">
+      <h1>Smartwatches Guide</h1>
+      <p>Chip breakdowns, real screen specs, and honest flaws across clone smartwatches.</p>
+    </div>
+
+    <!-- Verification Advisory Notice -->
+    <aside class="notice-box lg-cream" aria-label="Authenticity Advisory">
       <div class="notice-content">
-        <span class="badge-missing">IMPORTANT NOTE:</span> All information here is still being fact-checked and cannot be fully trusted compared to the AirPods guide, since on our AirPods guide we perform fact-checking and extensive testing to reach those conclusions, meanwhile smartwatch devices are not at our disposal and therefore we cannot fully verify all information.
+        <span class="tr-badge-note">IMPORTANT NOTE</span> All information here is still being fact-checked and cannot be fully trusted compared to the AirPods guide, since on our AirPods guide we perform fact-checking and extensive testing to reach those conclusions, meanwhile smartwatch devices are not at our disposal and therefore we cannot fully verify all information.
       </div>
     </aside>
 
-    <div class="guide-intro">
-      <h2>Smartwatches & Speakers Guide</h2>
-      <p>Chip breakdowns, real screen specs, and honest flaws across clone smartwatches and speakers.</p>
-    </div>
+    <!-- Quick-Jump Capsule Navigation Bar -->
+    <nav class="jump-nav" aria-label="Quick Page Navigation">
+      <span class="jump-label">Jump to:</span>
+      <a href="#authenticity-checklist" class="jump-link">How to Spot a Clone</a>
+      <a href="#model-comparison" class="jump-link">Model &amp; Chipset Comparison</a>
+    </nav>
 
     <!-- Forensic Authenticity Checklist Card -->
-    <section class="checklist-card" aria-labelledby="verification-checklist-title">
+    <section class="checklist-card lg-surface-strong" id="authenticity-checklist" aria-labelledby="verification-checklist-title">
       <div class="checklist-card-header">
-        <h3 id="verification-checklist-title">How to Spot a Clone: Side-by-Side Comparison</h3>
+        <h2 id="verification-checklist-title">How to Spot a Clone: Side-by-Side Comparison</h2>
         <p>Quick checklist comparing genuine smartwatches with replica versions so you can tell them apart instantly.</p>
       </div>
 
@@ -132,15 +153,15 @@
       </div>
     </section>
 
-    <div class="guide-intro" style="margin-top: 50px; margin-bottom: 20px;">
-      <h2>Model & Chipset Comparison</h2>
+    <div class="guide-intro" id="model-comparison" style="margin-top: 38px; margin-bottom: 18px;">
+      <h2>Model &amp; Chipset Comparison</h2>
       <p>Search by model name, processor chip, or factory brand, or filter by ecosystem below.</p>
     </div>
 
     <!-- Interactive Search & Ecosystem Filter Bar -->
-    <div class="catalog-filter-panel" role="search" aria-label="Smartwatch Registry Filter">
+    <div class="catalog-filter-panel lg-surface-strong" role="search" aria-label="Smartwatch Registry Filter">
       <div class="search-input-wrapper">
-        <span class="search-icon-prefix" aria-hidden="true">🔍</span>
+        <span class="search-icon-prefix" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
         <input 
           type="text" 
           id="catalog-search" 
@@ -166,20 +187,20 @@
           <button class="filter-chip" data-chip="amoled">AMOLED</button>
         </div>
         <div class="filter-stats-text">
-          Showing <span id="visible-count">22</span> models
+          Showing <span id="visible-count">24</span> models
         </div>
       </div>
     </div>
 
     <!-- Empty State Notification Card -->
-    <div id="no-results-card" class="no-results-card" role="alert" style="display: none;">
+    <div id="no-results-card" class="no-results-card lg-surface-strong" role="alert" style="display: none;">
       <h3>No matching smartwatches found</h3>
       <p>Try different keywords or clear your filters to view all entries.</p>
-      <button id="reset-filter-btn" class="reset-filter-btn">Reset all filters</button>
+      <button type="button" id="reset-filter-btn" class="reset-filter-btn">Reset all filters</button>
     </div>
 
     <!-- Accordion Catalog Container -->
-    <div class="catalog-container">
+    <div class="catalog-container smartwatch-catalog">
 
       <!-- Section 1: Shenzhen Huamei (Hello Watch & H-Series) -->
       <div class="section" data-ecosystem="huamei">
@@ -537,23 +558,33 @@
         </div>
       </div>
 
-      <!-- Section 5: Portable Audio Teardowns -->
-      <div class="section" data-ecosystem="speakers">
-        <div class="heading" role="button" tabindex="0" aria-expanded="false">
-          <span class="arrow" aria-hidden="true"></span>
-          <h2>Portable Speaker Audits & Limitations</h2>
-        </div>
-        <div class="content">
-          <p style="margin-bottom: 12px;">High-end brand speaker replicas struggle primarily with acoustic mass engineering, internal waterproof gaskets, and digital signal processing:</p>
-          <ul class="edu-list">
-            <li><strong>Supported:</strong> Basic Bluetooth 5.x pairing profiles, analog 3.5mm auxiliary inputs, basic illuminated RGB branding arrays.</li>
-            <li><strong>Lacking:</strong> True IPX7 submersion waterproof seals (often missing rubberized membrane gaskets), high-excursion long-throw bass passive radiators, and official companion app OTA firmware updates.</li>
-          </ul>
-        </div>
-      </div>
-
     </div>
   </main>
+
+  <!-- Global Frosted Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner lg-surface-strong">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="TechReps Logo" class="logo-img">
+          <span>TechReps</span>
+        </a>
+        <p class="footer-mission">Independent hardware breakdowns and authenticity checklists built by the community.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Guide Links">
+        <a href="airpods.html" class="footer-link">AirPods Guide</a>
+        <a href="smartwatches.html" class="footer-link">Smartwatches</a>
+        <a href="AI-glasses.html" class="footer-link">AI Glasses</a>
+        <a href="misc.html" class="footer-link">Misc Guide</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">Join Discord</a>
+        <a href="https://www.reddit.com/r/TechRep/" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">Visit Reddit</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="theme-engine.js"></script>
   <script>
@@ -629,20 +660,6 @@
           const sectionHeading = section.querySelector('.heading');
           const sectionEcosystem = section.getAttribute('data-ecosystem') || '';
           const subsections = section.querySelectorAll('.subsection');
-
-          // Handle speaker section separately (non-table)
-          if (subsections.length === 0) {
-            const textContent = section.textContent.toLowerCase();
-            const chipMatch = currentChip === 'all';
-            const queryMatch = currentQuery === '' || textContent.includes(currentQuery);
-            if (chipMatch && queryMatch) {
-              section.style.display = 'block';
-              if (isFiltering) setAccordionState(sectionHeading, true);
-            } else {
-              section.style.display = isFiltering ? 'none' : 'block';
-            }
-            return;
-          }
 
           subsections.forEach(sub => {
             let subMatches = 0;

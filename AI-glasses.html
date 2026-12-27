@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechReps - AI Glasses Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -15,10 +18,20 @@
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      try {
+        if (sessionStorage.getItem('techreps-tab-fade') === '1') {
+          document.documentElement.classList.add('tr-tab-entering');
+        }
+      } catch(e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="tr-ambient-layer" aria-hidden="true">
+    <div class="tr-ambient-orb tr-ambient-orb-1"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-2"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-3"></div>
+  </div>
 
   <header>
     <div class="header-container">
@@ -26,21 +39,22 @@
         <img src="logo.png" alt="TechReps Logo" class="logo-img">
         <span>TechReps</span>
       </a>
-      
-      <nav id="nav-bar">
+
+      <nav id="nav-bar" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="airpods.html" class="nav-link">AirPods Guide</a>
-        <a href="smartwatches.html" class="nav-link">Smartwatches & Speakers</a>
-        <a href="AI-glasses.html" class="nav-link active">AI Glasses</a>
-        <a href="misc.html" class="nav-link">Misc Guide</a>
+        <a href="airpods.html" class="nav-link"><span class="nav-label-short">AirPods</span><span class="nav-label-full">AirPods Guide</span></a>
+        <a href="smartwatches.html" class="nav-link"><span class="nav-label-short">Smartwatches</span><span class="nav-label-full">Smartwatches Guide</span></a>
+        <a href="AI-glasses.html" class="nav-link active"><span class="nav-label-short">AI Glasses</span><span class="nav-label-full">AI Smart Glasses</span></a>
+        <a href="misc.html" class="nav-link"><span class="nav-label-short">Misc Guide</span><span class="nav-label-full">Speakers, Accessories &amp; Chargers</span></a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-          <span id="theme-icon">🌙</span><span id="theme-text">Dark Mode</span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="theme-text">Auto</span>
         </button>
 
-        <button class="burger-menu" id="mobile-burger" aria-label="Toggle Menu">
+        <button type="button" class="burger-menu" id="mobile-burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-bar">
           <span></span>
           <span></span>
           <span></span>
@@ -50,17 +64,17 @@
   </header>
 
   <main>
-    <!-- Top Verification Advisory Notice -->
-    <aside class="notice-box" aria-label="Authenticity Advisory">
-      <div class="notice-content">
-        <span class="badge-missing">IMPORTANT NOTE:</span> Replica smart glasses look almost identical to genuine Ray-Ban Meta glasses on the outside, but their cameras, microphones, internal chips, and mobile apps are very different. Use this guide to easily spot fakes and understand what you are actually buying across major clone platforms like the <strong>MT AI Glasses Family (MT5 & MT6)</strong> and <strong>M02X Pro Max</strong>.
-      </div>
-    </aside>
-
     <div class="guide-intro">
       <h1>AI Smart Glasses Guide</h1>
       <p>Real-world hardware breakdown, genuine vs. replica differences, and buyer's guide for smart glasses (Ray-Ban Meta, MT AI Glasses Family, and M02X Pro Max).</p>
     </div>
+
+    <!-- Verification Advisory Notice -->
+    <aside class="notice-box lg-cream" aria-label="Authenticity Advisory">
+      <div class="notice-content">
+        <span class="tr-badge-note">IMPORTANT NOTE</span> Replica smart glasses look almost identical to genuine Ray-Ban Meta glasses on the outside, but their cameras, microphones, internal chips, and mobile apps are very different. Use this guide to easily spot fakes and understand what you are actually buying across major clone platforms like the <strong>MT AI Glasses Family (MT5 &amp; MT6)</strong> and <strong>M02X Pro Max</strong>.
+      </div>
+    </aside>
 
     <!-- Quick-Jump In-Page Navigation Bar -->
     <nav class="jump-nav" aria-label="Quick Page Navigation">
@@ -73,7 +87,7 @@
     </nav>
 
     <!-- Forensic Authenticity Checklist Card (Side-by-side Genuine vs Counterfeit comparison) -->
-    <section class="checklist-card" id="authenticity-checklist" aria-labelledby="verification-checklist-title">
+    <section class="checklist-card lg-surface-strong" id="authenticity-checklist" aria-labelledby="verification-checklist-title">
       <div class="checklist-card-header">
         <h2 id="verification-checklist-title">How to Spot a Clone: Side-by-Side Comparison</h2>
         <p>Quick checklist comparing genuine Ray-Ban Meta glasses with replica versions (MT5 Series & M02X Pro Max) so you can tell them apart instantly.</p>
@@ -256,9 +270,9 @@
     </div>
 
     <!-- Interactive Search & Chipset Filter Bar -->
-    <div class="catalog-filter-panel" role="search" aria-label="Filter AI Glasses Catalog">
+    <div class="catalog-filter-panel lg-surface-strong" role="search" aria-label="Filter AI Glasses Catalog">
       <div class="search-input-wrapper">
-        <span class="search-icon-prefix" aria-hidden="true">🔍</span>
+        <span class="search-icon-prefix" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
         <input 
           type="text" 
           id="catalog-search" 
@@ -287,7 +301,7 @@
     </div>
 
     <!-- Empty State for Filter / Search -->
-    <div id="no-results-card" class="no-results-card" role="status" style="display: none;">
+    <div id="no-results-card" class="no-results-card lg-surface-strong" role="status" style="display: none;">
       <h3>No matching glasses found</h3>
       <p>Try different keywords or clear your filter.</p>
       <button type="button" id="reset-filter-btn" class="reset-filter-btn">Reset all filters</button>
@@ -886,7 +900,7 @@
     </div>
 
     <!-- Strategic Purchasing Recommendation -->
-    <div class="strategic-card" id="buying-advice">
+    <div class="strategic-card lg-surface-strong" id="buying-advice">
         <h3>Buyer's Summary & Honest Advice</h3>
         <ul class="edu-list" style="margin-bottom: 0;">
           <li><strong>What to expect:</strong> These are budget camera glasses that copy Ray-Ban Meta styles or provide standalone POV recording. Both platforms run on a dual-chip setup: an Allwinner video processor paired with a Bluetrum or Jieli Bluetooth audio chip.</li>
@@ -902,6 +916,31 @@
       </div>
 
   </main>
+
+  <!-- Global Frosted Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner lg-surface-strong">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="TechReps Logo" class="logo-img">
+          <span>TechReps</span>
+        </a>
+        <p class="footer-mission">Independent hardware breakdowns and authenticity checklists built by the community.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Guide Links">
+        <a href="airpods.html" class="footer-link">AirPods Guide</a>
+        <a href="smartwatches.html" class="footer-link">Smartwatches</a>
+        <a href="AI-glasses.html" class="footer-link">AI Glasses</a>
+        <a href="misc.html" class="footer-link">Misc Guide</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">Join Discord</a>
+        <a href="https://www.reddit.com/r/TechRep/" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">Visit Reddit</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="theme-engine.js"></script>
   <script>
@@ -937,27 +976,53 @@
       });
     });
 
-    // Teardown Subtab Controller
+    // Teardown Subtab Controller (sequential fade-out -> fade-in)
+    let subtabFadeTimer = null;
     function switchTeardownTab(targetTabId) {
       const tabBtns = document.querySelectorAll('.teardown-subtab-btn');
       const tabPanels = document.querySelectorAll('.teardown-subtab-panel');
+      const nextPanel = document.getElementById(targetTabId);
+      if (!nextPanel) return;
 
+      const currentPanel = Array.from(tabPanels).find(p => !p.classList.contains('hidden') && p.style.display !== 'none');
+      if (currentPanel === nextPanel) return;
+
+      clearTimeout(subtabFadeTimer);
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Fade out old active button pill & old panel first
       tabBtns.forEach(btn => {
-        const isTarget = btn.getAttribute('data-target') === targetTabId;
-        btn.classList.toggle('active', isTarget);
-        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
       });
 
-      tabPanels.forEach(panel => {
-        const isTarget = panel.id === targetTabId;
-        if (isTarget) {
-          panel.classList.remove('hidden');
-          panel.style.display = 'block';
-        } else {
+      if (currentPanel && !reducedMotion) {
+        currentPanel.classList.add('is-fading');
+      }
+
+      const delay = (currentPanel && !reducedMotion) ? 170 : 0;
+      subtabFadeTimer = setTimeout(() => {
+        tabPanels.forEach(panel => {
           panel.classList.add('hidden');
+          panel.classList.remove('is-fading');
           panel.style.display = 'none';
+        });
+
+        // 2. Fade in new button pill & new panel
+        const nextBtn = Array.from(tabBtns).find(b => b.getAttribute('data-target') === targetTabId);
+        if (nextBtn) {
+          nextBtn.classList.add('active');
+          nextBtn.setAttribute('aria-selected', 'true');
         }
-      });
+
+        nextPanel.classList.remove('hidden');
+        nextPanel.style.display = 'block';
+        if (!reducedMotion) {
+          nextPanel.classList.add('is-fading');
+          void nextPanel.offsetWidth;
+          requestAnimationFrame(() => nextPanel.classList.remove('is-fading'));
+        }
+      }, delay);
     }
 
     document.querySelectorAll('.teardown-subtab-btn').forEach(btn => {
@@ -976,8 +1041,8 @@
       if (!targetEl) return;
 
       // If target is inside a teardown subtab, activate that subtab
-      if (targetId === '#mt5-teardown' || targetId === '#m02x-teardown' || targetId === '#mt6-teardown' || targetEl.closest('.teardown-tab-panel')) {
-        const panel = targetEl.classList.contains('teardown-tab-panel') ? targetEl : targetEl.closest('.teardown-tab-panel');
+      if (targetId === '#mt5-teardown' || targetId === '#m02x-teardown' || targetId === '#mt6-teardown' || targetEl.closest('.teardown-subtab-panel')) {
+        const panel = targetEl.classList.contains('teardown-subtab-panel') ? targetEl : targetEl.closest('.teardown-subtab-panel');
         if (panel) {
           switchTeardownTab(panel.id);
         }

@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechReps - AirPods Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared-styles.css">
   <link rel="icon" type="image/png" href="logo.png">
   <script>
@@ -15,10 +18,20 @@
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
+      try {
+        if (sessionStorage.getItem('techreps-tab-fade') === '1') {
+          document.documentElement.classList.add('tr-tab-entering');
+        }
+      } catch(e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="tr-ambient-layer" aria-hidden="true">
+    <div class="tr-ambient-orb tr-ambient-orb-1"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-2"></div>
+    <div class="tr-ambient-orb tr-ambient-orb-3"></div>
+  </div>
 
   <header>
     <div class="header-container">
@@ -26,21 +39,22 @@
         <img src="logo.png" alt="TechReps Logo" class="logo-img">
         <span>TechReps</span>
       </a>
-      
-      <nav id="nav-bar">
+
+      <nav id="nav-bar" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="airpods.html" class="nav-link active">AirPods Guide</a>
-        <a href="smartwatches.html" class="nav-link">Smartwatches & Speakers</a>
-        <a href="AI-glasses.html" class="nav-link">AI Glasses</a>
-        <a href="misc.html" class="nav-link">Misc Guide</a>
+        <a href="airpods.html" class="nav-link active"><span class="nav-label-short">AirPods</span><span class="nav-label-full">AirPods Guide</span></a>
+        <a href="smartwatches.html" class="nav-link"><span class="nav-label-short">Smartwatches</span><span class="nav-label-full">Smartwatches Guide</span></a>
+        <a href="AI-glasses.html" class="nav-link"><span class="nav-label-short">AI Glasses</span><span class="nav-label-full">AI Smart Glasses</span></a>
+        <a href="misc.html" class="nav-link"><span class="nav-label-short">Misc Guide</span><span class="nav-label-full">Speakers, Accessories &amp; Chargers</span></a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
-          <span id="theme-icon">🌙</span><span id="theme-text">Dark Mode</span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="theme-text">Auto</span>
         </button>
 
-        <button class="burger-menu" id="mobile-burger" aria-label="Toggle Menu">
+        <button type="button" class="burger-menu" id="mobile-burger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-bar">
           <span></span>
           <span></span>
           <span></span>
@@ -51,17 +65,42 @@
 
   <main>
     <div class="guide-intro">
-      <h2>Replica Naming Scheme</h2>
-      <p>Our naming is read in three parts. Firstly, the letter (G, P, M) indicates the AirPods version (General, Pro, Max). <br> Secondly, the first number (1, 2, 3, 4...) represents the AirPods version (AirPods Pro 1, AirPods Pro 2...). <br> Thirdly, the last number (0, 1, 2...) represents the replica version. It often indicates the quality: higher is better.</p>
+      <h1>AirPods Guide</h1>
+      <p>Chipset registry, TigerBuilder sub-versions, ANC specs, and genuine vs. clone checks across AirPods, Pro, and Max.</p>
     </div>
-	
 
-	
+    <!-- TigerBuilder (TB), Huilian & BES Advisory Notice -->
+    <aside class="notice-box lg-cream" aria-label="Authenticity Advisory">
+      <div class="notice-content">
+        <div class="notice-block">
+          <span class="tr-badge-note">IMPORTANT NOTE</span>
+          <ul class="notice-list">
+            <li>Due to the popularity of TigerBuilder (TB) units, there are many bad actors using the name TB to promote their Bluetrum/JL chipset units even though they are not officially licensed or made by TB (example: AirPods 4 / Pro 2 / Pro 3 1568F). Please be advised to check using the official <a href="http://apkdown.198509.xyz/index_zh.html" target="_blank" rel="noopener noreferrer" class="content-link">Flycc app <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><span class="ext-http-hint" title="External plain HTTP link — do not enter personal credentials">HTTP</span> on iOS and Android to verify before purchase.</li>
+            <li>TB has sub-versions like Greenbuds, Xugong Two, and GBuds — if you're planning to upgrade/downgrade/modify your firmware, continue with caution!</li>
+            <li>Installing custom modified firmware carries its own risks to the earbuds. It is advised not to do it, as it can void your factory warranty and in dire cases brick your earbuds.</li>
+          </ul>
+        </div>
+        <div class="notice-block">
+          <span class="tr-badge-note">NOTE</span> Even though Huilian is the only unit that can connect to Apple devices via iCloud, it does not mean it's stable. Through several reports and user feedback, the unit was found to have connectivity issues as well as sensor sensitivity issues.
+        </div>
+        <div class="notice-block">
+          <span class="tr-badge-note">NOTE</span> Most recent BES clones do not have any Apple markings, nor do they trigger the iOS pop-up animation.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Quick-Jump Capsule Navigation Bar -->
+    <nav class="jump-nav" aria-label="Quick Page Navigation">
+      <span class="jump-label">Jump to:</span>
+      <a href="#authenticity-checklist" class="jump-link">How to Spot a Clone</a>
+      <a href="#naming-scheme" class="jump-link">Naming Scheme</a>
+      <a href="#chipset-registry" class="jump-link">Chipset Registry</a>
+    </nav>
 
     <!-- Forensic Verification Checklist Card (Side-by-side Genuine vs Counterfeit comparison) -->
-    <section class="checklist-card" aria-labelledby="verification-checklist-title">
+    <section class="checklist-card lg-surface-strong" id="authenticity-checklist" aria-labelledby="verification-checklist-title">
       <div class="checklist-card-header">
-        <h3 id="verification-checklist-title">How to Spot a Clone: Side-by-Side Comparison</h3>
+        <h2 id="verification-checklist-title">How to Spot a Clone: Side-by-Side Comparison</h2>
         <p>Quick checklist comparing genuine AirPods with replica versions so you can tell them apart instantly.</p>
       </div>
 
@@ -128,27 +167,21 @@
       </div>
     </section>
 
-    <!-- TigerBuilder (TB) Advisory Notice -->
-    <aside class="notice-box" aria-label="Authenticity Advisory">
-      <div class="notice-content">
-        <span class="badge-missing">IMPORTANT NOTE:</span><br>
-        - Due to the popularity of TigerBuilder (TB) units, there are many bad actors using the name TB to promote their Bluetrum/JL chipset units even though they are not officially licensed or made by TB (example: AirPods 4 / Pro 2 / Pro 3 1568F). Please be advised to check using the official <a href="http://apkdown.198509.xyz/index_zh.html" target="_blank" rel="noopener noreferrer" class="content-link">Flycc app</a> on iOS and Android to verify before purchase.<br>
-        - TB has sub-versions like Greenbuds, Xugong Two, and GBuds — if you're planning to upgrade/downgrade/modify your firmware, continue with caution!<br>
-        - Installing custom modified firmware carries its own risks to the earbuds. It is advised not to do it, as it can void your factory warranty and in dire cases brick your earbuds.<br><br>
-        <span class="badge-missing">NOTE:</span> Even though Huilian is the only unit that can connect to Apple devices via iCloud, it does not mean it's stable. Through several reports and user feedback, the unit was found to have connectivity issues as well as sensor sensitivity issues.<br><br>
-        <span class="badge-missing">NOTE:</span> Most recent BES clones do not have any Apple markings, nor do they trigger the iOS pop-up animation.
-      </div>
-    </aside>
+    <!-- Replica Naming Scheme -->
+    <section class="edu-section lg-surface" id="naming-scheme">
+      <h2>Replica Naming Scheme</h2>
+      <p>Our naming is read in three parts. Firstly, the letter (<span class="mono">G</span>, <span class="mono">P</span>, <span class="mono">M</span>) indicates the AirPods version (General, Pro, Max). Secondly, the first number (<span class="mono">1</span>, <span class="mono">2</span>, <span class="mono">3</span>, <span class="mono">4</span>...) represents the AirPods generation (AirPods Pro 1, AirPods Pro 2...). Thirdly, the last number (<span class="mono">0</span>, <span class="mono">1</span>, <span class="mono">2</span>...) represents the replica version. It often indicates the quality: higher is better.</p>
+    </section>
 
-    <div class="guide-intro" style="margin-top: 50px; margin-bottom: 20px;">
+    <div class="guide-intro" id="chipset-registry" style="margin-top: 38px; margin-bottom: 18px;">
       <h2>AirPods Chipset Registry</h2>
       <p>Search by chipset model, version code, or audio features, or filter by silicon manufacturer below.</p>
     </div>
 
     <!-- Interactive Search & Chipset Filter Bar -->
-    <div class="catalog-filter-panel" role="search" aria-label="Filter AirPods Hardware Catalog">
+    <div class="catalog-filter-panel lg-surface-strong" role="search" aria-label="Filter AirPods Hardware Catalog">
       <div class="search-input-wrapper">
-        <span class="search-icon-prefix" aria-hidden="true">🔍</span>
+        <span class="search-icon-prefix" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
         <input 
           type="text" 
           id="catalog-search" 
@@ -172,13 +205,13 @@
           <button type="button" class="filter-chip" data-chip="realtek">Realtek</button>
         </div>
         <div class="filter-stats-text" id="filter-stats" aria-live="polite">
-          Showing <span id="visible-count">34</span> configurations
+          Showing <span id="visible-count">61</span> configurations
         </div>
       </div>
     </div>
 
     <!-- Empty State for Filter / Search -->
-    <div id="no-results-card" class="no-results-card" role="status">
+    <div id="no-results-card" class="no-results-card lg-surface-strong" role="status">
       <h3>No matching AirPods found</h3>
       <p>Try different search keywords or clear the chipset filter.</p>
       <button type="button" id="reset-filter-btn" class="reset-filter-btn">Reset all filters</button>
@@ -635,7 +668,31 @@
     </div>
 
   </main>
-  
+
+  <!-- Global Frosted Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner lg-surface-strong">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="TechReps Logo" class="logo-img">
+          <span>TechReps</span>
+        </a>
+        <p class="footer-mission">Independent hardware breakdowns and authenticity checklists built by the community.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Guide Links">
+        <a href="airpods.html" class="footer-link">AirPods Guide</a>
+        <a href="smartwatches.html" class="footer-link">Smartwatches</a>
+        <a href="AI-glasses.html" class="footer-link">AI Glasses</a>
+        <a href="misc.html" class="footer-link">Misc Guide</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://discord.com/invite/8SbWtCrnKh" target="_blank" rel="noopener noreferrer" class="btn-liquid-amber">Join Discord</a>
+        <a href="https://www.reddit.com/r/TechRep/" target="_blank" rel="noopener noreferrer" class="btn-liquid-glass">Visit Reddit</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="theme-engine.js"></script>
   <script>
