@@ -277,7 +277,7 @@
           type="text" 
           id="catalog-search" 
           class="search-input" 
-          placeholder="Search by model (e.g. MT5 Ultra, MT5 Mini, MT6 Kylie), size (49mm, 51mm), chip, or feature..."
+          placeholder="Search by model (e.g. MT5 Ultra, MT6 Kylie, MT8 Adventurer, MT9 Fury), size, chip, or feature..."
           aria-label="Search replica AI glasses catalog"
           autocomplete="off"
         >
@@ -288,14 +288,17 @@
         <div class="filter-chips-group" role="group" aria-label="Filter by Model & Silicon">
           <span class="filter-group-label">Filter:</span>
           <button type="button" class="filter-chip active" data-chip="all">All Models</button>
+          <button type="button" class="filter-chip" data-chip="m02x">M02X Pro Max</button>
           <button type="button" class="filter-chip" data-chip="ultra">MT5 Ultra (51mm)</button>
           <button type="button" class="filter-chip" data-chip="mini">MT5 Mini (49mm)</button>
-          <button type="button" class="filter-chip" data-chip="mt6">MT6 (Kylie Edition)</button>
+          <button type="button" class="filter-chip" data-chip="mt6">MT6 (Kylie)</button>
+          <button type="button" class="filter-chip" data-chip="mt8">MT8 (Adventurer)</button>
+          <button type="button" class="filter-chip" data-chip="mt9">MT9 (Fury)</button>
           <button type="button" class="filter-chip" data-chip="allwinner">Allwinner V821L2</button>
-          <button type="button" class="filter-chip" data-chip="bluetrum">Bluetrum BT8961C5</button>
+          <button type="button" class="filter-chip" data-chip="bluetrum">Bluetrum</button>
         </div>
         <div class="filter-stats-text" id="filter-stats" aria-live="polite">
-          Showing <span id="visible-count">4</span> models
+          Showing <span id="visible-count">6</span> models
         </div>
       </div>
     </div>
@@ -347,7 +350,7 @@
       <div class="section" data-ecosystem="glasses">
         <div class="heading" role="button" tabindex="0" aria-expanded="false">
           <span class="arrow" aria-hidden="true"></span>
-          <h2>Ray-Ban Meta Clones: MT AI Glasses Family (MT5 & MT6)</h2>
+          <h2>Ray-Ban Meta Clones: MT AI Glasses Family (MT5, MT6, MT8 &amp; MT9)</h2>
         </div>
         <div class="content" style="display: none;">
 
@@ -436,6 +439,52 @@
                 <p class="video-caption">
                   Early factory footage demonstrating the MT6 (Meta Starfire Kylie Edition cat-eye frame) design, build quality, and hinge construction.
                 </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- MT8 (Meta Adventurer Replica) Subsection -->
+          <div class="subsection">
+            <div class="subheading" role="button" tabindex="0" aria-expanded="false">
+              <span class="arrow" aria-hidden="true"></span>
+              <h3>MT8 (Meta Adventurer Replica)</h3>
+              <span class="badge-genuine">Hardware Spec v1.0</span>
+            </div>
+            <div class="subcontent" style="display: none;">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Version</th><th>Chip</th><th>Description</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td>MT8 (Meta Adventurer)</td>
+                      <td>Bluetrum BT8961J6 + Allwinner V821L2-WXX</td>
+                      <td>Dual-chip architecture (Bluetrum BT8961J6 BLE 5.4 audio/data + Allwinner V821L2-WXX Wi-Fi 6 802.11ax ISP). 8 MP optical sensor (4032 × 3016 stills, 1080p/30fps video) with integrated FPC status LED. 4 GB internal storage + 128 Mb flash. 265 mAh battery (3.8V 451147 Li-Po, ~3h recharge) with 200g foldable leather charging case (1500 mAh). 42g rectangular frame cloning the Standard Meta Adventurer (128mm hinge, 49mm lens, 22mm bridge, 153mm temple). Dual 1210 stereo speakers, dual ENC mics, optical wearing detection (auto-pause/resume), capacitive swipe/tap temple controls, master power toggle switch + 2 physical buttons. Powered by Doubao AI Foundation Model via AiBuds app: Q&amp;A assistant, visual scene recognition, voice notes with STT transcription, and 130+–145+ language real-time bidirectional translation.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- MT9 (Meta Fury Replica) Subsection -->
+          <div class="subsection">
+            <div class="subheading" role="button" tabindex="0" aria-expanded="false">
+              <span class="arrow" aria-hidden="true"></span>
+              <h3>MT9 (Meta Fury Replica)</h3>
+              <span class="badge-genuine">Hardware Spec v1.0</span>
+            </div>
+            <div class="subcontent" style="display: none;">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Version</th><th>Chip</th><th>Description</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td>MT9 (Meta Fury)</td>
+                      <td>Bluetrum BT8961J6 + Allwinner V821L2-WXX</td>
+                      <td>Dual-chip architecture (Bluetrum BT8961J6 BLE 5.4 audio/data + Allwinner V821L2-WXX Wi-Fi 6 802.11ax ISP). 8 MP optical sensor (4032 × 3016 stills, 1080p/30fps video) with integrated FPC status LED. 4 GB internal storage + 128 Mb flash. 265 mAh battery (3.8V 451147 Li-Po, ~2.5–3h recharge, ~36h standby) with 200g foldable leather charging case (1500 mAh). 40g–42g bold square TR90 frame cloning the Meta Fury (133mm hinge, 51mm lens, 41mm lens height, 22mm bridge, 153mm temple). Dual 1210 stereo speakers, dual ENC mics, optical wearing detection (auto-pause/resume), capacitive swipe/tap temple controls, master power toggle switch + 2 physical buttons. Powered by Doubao AI Foundation Model via AiBuds app: Q&amp;A assistant, visual scene recognition, voice notes with STT transcription, and 130+–145+ language real-time bidirectional translation.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -1091,9 +1140,12 @@
 
       function matchesFilter(verText, chipText, targetFilter) {
         if (targetFilter === 'all') return true;
+        if (targetFilter === 'm02x') return verText.includes('m02x');
         if (targetFilter === 'ultra') return verText.includes('ultra') || verText.includes('51mm');
         if (targetFilter === 'mini') return verText.includes('mini') || verText.includes('49mm');
         if (targetFilter === 'mt6') return verText.includes('mt6') || verText.includes('kylie') || verText.includes('starfire');
+        if (targetFilter === 'mt8') return verText.includes('mt8') || verText.includes('adventurer');
+        if (targetFilter === 'mt9') return verText.includes('mt9') || verText.includes('fury');
         if (targetFilter === 'allwinner') return chipText.includes('allwinner');
         if (targetFilter === 'bluetrum') return chipText.includes('bluetrum');
         return true;
