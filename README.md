@@ -92,3 +92,9 @@ In line with our transparency-first mission, we openly disclose that AI tools ar
 
 - **Hardware facts come from people, not AI:** Chipset mappings, factory packaging tiers, firmware warnings, and authenticity checks are sourced from community teardowns, spec sheets, app checks (such as Flycc), and user reports.
 - **No invented specs:** When hardware details are unverified or unreleased, we label them clearly rather than filling gaps with guesses. If you spot an error or outdated entry, open an issue, submit a PR, or flag it in Discord.
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [`LICENSE`](LICENSE) file for details. You are free to use, study, share, and modify this repository as long as derivative works remain open under the same GPL-3.0 license.
